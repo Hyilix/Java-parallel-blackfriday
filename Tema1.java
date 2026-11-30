@@ -16,9 +16,11 @@ public class Tema1 {
         }
 
         // Create the threads
+        for (int i = 0; i < P; i++) {
         // Level 1
         // Level 2
         // Level 3
+        }
 
         // Create output files
         OutputFile ordersOut = new OutputFile("orders_out.txt");
