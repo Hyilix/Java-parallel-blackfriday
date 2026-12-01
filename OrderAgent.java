@@ -45,9 +45,33 @@ public class OrderAgent implements Runnable {
             } catch (BrokenBarrierException | InterruptedException e) {
                 e.printStackTrace();
             }
+
+            // End of the wave
+            // Only thread with id can trigger the end of a wave
+            if (info.getId() == 0) {
+                ThreadPayload.ramp.endWave();
+            }
+
+            // Hold on, wait thread with id 0 end the wave
+            try {
+                ThreadPayload.barrier.await();
+            } catch (BrokenBarrierException | InterruptedException e) {
+                e.printStackTrace();
+            }
         }
         // Put poison to make a Warehouse agent stop execution
         ThreadPayload.buffer.put(PackageTask.POISON);
+
+        if (info.getId() == 0) {
+            ThreadPayload.ramp.close();
+            for (OrderItem.Tier t : OrderItem.Tier.values()) {
+                try {
+                    ThreadPayload.statsOut.writeLine(Stats.toLine(t));
+                } catch(IOException e) {
+                    e.printStackTrace();
+                }
+            }
+        }
     }
 
     private void processWave(OrderItem.Tier tier) {
@@ -86,6 +110,7 @@ public class OrderAgent implements Runnable {
             OrderItem item = waveOrders.get(i);
             try {
                 ThreadPayload.ordersOut.writeLine(item.getIdCommand() + "," + item.getCount() + ",shipped");
+                Stats.addOrder(tier, item.getCount());
             } catch(IOException e) {
                 e.printStackTrace();
             }

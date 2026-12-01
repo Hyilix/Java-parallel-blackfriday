@@ -29,6 +29,7 @@ public class Tema1 {
         ThreadPayload.raportOut = new OutputFile("raport_out.txt");
 
         ThreadPayload.buffer = buff;
+        ThreadPayload.ramp = new LoadingRamp();
 
         ThreadPayload.inputFolder = inputFolder;
         ThreadPayload.inputFile = "orders.txt";

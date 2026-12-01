@@ -3,8 +3,6 @@
 import java.io.IOException;
 
 public class WarehouseAgent implements Runnable {
-    public static final int capacity = 20;
-
     private ThreadPayload info;
 
     public WarehouseAgent(ThreadPayload p) {
@@ -15,6 +13,8 @@ public class WarehouseAgent implements Runnable {
     public void run() {
         while (true) {
             PackageTask task = ThreadPayload.buffer.get();
+
+            // Stop here, nothing more to process
             if (task == PackageTask.POISON) {
                 break;
             }
@@ -26,9 +26,9 @@ public class WarehouseAgent implements Runnable {
                 e.printStackTrace();
             }
 
-            // TODO: keep in mind the 20 order limit
+            // Put stuff on the ramp, and mark that task as done
+            ThreadPayload.ramp.put(task);
             task.productDone();
         }
-
     }
 }

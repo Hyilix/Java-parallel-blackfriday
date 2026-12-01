@@ -19,6 +19,7 @@ public class ThreadPayload {
     static public int N;
 
     static public CyclicBarrier barrier;
+    static public LoadingRamp ramp;
 
     private int thread_id;
 

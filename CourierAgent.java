@@ -1,7 +1,8 @@
 // Level 3 thread
-public class CourierAgent implements Runnable {
-    public static final int capacity = 10;
 
+import java.util.List;
+
+public class CourierAgent implements Runnable {
     private ThreadPayload info;
 
     public CourierAgent(ThreadPayload p) {
@@ -10,6 +11,9 @@ public class CourierAgent implements Runnable {
 
     @Override
     public void run() {
+        List<PackageTask> batch;
+        while ((batch = ThreadPayload.ramp.getBatch()) != null) {
 
+        }
     }
 }
