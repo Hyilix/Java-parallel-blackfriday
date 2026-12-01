@@ -17,6 +17,10 @@ public class OrderItem {
         tier = Tier.valueOf(parts[2].trim());
     }
 
+    public boolean isValid() {
+        return count > 0;
+    }
+
     public String getIdCommand() {
         return id_command;
     }

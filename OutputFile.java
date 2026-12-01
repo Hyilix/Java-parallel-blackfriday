@@ -12,7 +12,7 @@ public class OutputFile {
 
     public synchronized void writeLine(String line) throws IOException {
         writer.write(line);
-        writer.write("\r\n");
+        writer.write("\n");
     }
 
     public synchronized void close() throws IOException {

@@ -1,5 +1,6 @@
 import java.io.IOException;
 import java.util.List;
+import java.util.concurrent.CyclicBarrier;
 import java.util.ArrayList;
 
 public class Tema1 {
@@ -8,6 +9,9 @@ public class Tema1 {
         String inputFolder = args[0];
         int P = Integer.parseInt(args[1]);
 
+        // Thread list
+        Thread[] threads = new Thread[3 * P];
+
         // Handle the order_products_list by making them into an object list visible to all
         List<OrderProductItem> order_products_list = new ArrayList<>();
 
@@ -15,17 +19,61 @@ public class Tema1 {
             order_products_list.add(new OrderProductItem(line));
         }
 
+        Buffer buff = new Buffer(1024);
+
+        // Assign shared resources for agents
+        // Create output files
+        ThreadPayload.ordersOut = new OutputFile("orders_out.txt");
+        ThreadPayload.orderProductsOut = new OutputFile("order_products_out.txt");
+        ThreadPayload.statsOut = new OutputFile("stats_out.txt");
+        ThreadPayload.raportOut = new OutputFile("raport_out.txt");
+
+        ThreadPayload.buffer = buff;
+
+        ThreadPayload.inputFolder = inputFolder;
+        ThreadPayload.inputFile = "orders.txt";
+
+        // Assign the order products list
+        ThreadPayload.order_products_list = order_products_list;
+
+        // Assign useful info for threads
+        ThreadPayload.P = P;
+        ThreadPayload.N = InputFile.countLines(inputFolder, "orders.txt"); // This is used to count N beforehand
+
+        ThreadPayload.barrier = new CyclicBarrier(P);
+
         // Create the threads
-        for (int i = 0; i < P; i++) {
         // Level 1
-        // Level 2
-        // Level 3
+        for (int i = 0; i < P; i++) {
+            threads[i] = new Thread(new OrderAgent(new ThreadPayload(i)));
+            threads[i].start();
         }
 
-        // Create output files
-        OutputFile ordersOut = new OutputFile("orders_out.txt");
-        OutputFile orderProductsOut = new OutputFile("order_products_out.txt");
-        OutputFile statsOut = new OutputFile("stats_out.txt");
-        OutputFile raportOut = new OutputFile("raport_out.txt");
+        // Level 2
+        for (int i = 0; i < P; i++) {
+            threads[P + i] = new Thread(new WarehouseAgent(new ThreadPayload(i)));
+            threads[P + i].start();
+        }
+
+        // Level 3
+        for (int i = 0; i < P; i++) {
+            threads[2 * P + i] = new Thread(new CourierAgent(new ThreadPayload(i)));
+            threads[2 * P + i].start();
+        }
+
+        // Join the threads
+        for (int i = 0; i < 3 * P; i++) {
+            try {
+                threads[i].join();
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+
+        // Close the files
+        ThreadPayload.ordersOut.close();
+        ThreadPayload.orderProductsOut.close();
+        ThreadPayload.statsOut.close();
+        ThreadPayload.raportOut.close();
     }
 }
