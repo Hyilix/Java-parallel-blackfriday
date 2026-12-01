@@ -16,7 +16,7 @@ public class LoadingRamp {
 
     // Can only have 20 packets on cargo, wait if it's full
     public synchronized void put(PackageTask value) {
-        if (items.size() >= ramp_size) {
+        while (items.size() >= ramp_size) {
             try {
                 wait();
             } catch(InterruptedException e) {
