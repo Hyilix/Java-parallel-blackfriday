@@ -26,10 +26,17 @@ public class Tema1 {
         ThreadPayload.ordersOut = new OutputFile("orders_out.txt");
         ThreadPayload.orderProductsOut = new OutputFile("order_products_out.txt");
         ThreadPayload.statsOut = new OutputFile("stats_out.txt");
-        ThreadPayload.raportOut = new OutputFile("raport_out.txt");
+        ThreadPayload.reportOut = new OutputFile("raport_out.txt");
 
         ThreadPayload.buffer = buff;
         ThreadPayload.ramp = new LoadingRamp();
+
+        // Create the list to count of products
+        // Each thread will only add to it's designated spot in the list
+        ThreadPayload.shipped = new ArrayList<>();
+        for (int i = 0; i < P; i++) {
+            ThreadPayload.shipped.add(new ArrayList<>());
+        }
 
         ThreadPayload.inputFolder = inputFolder;
         ThreadPayload.inputFile = "orders.txt";
@@ -75,6 +82,6 @@ public class Tema1 {
         ThreadPayload.ordersOut.close();
         ThreadPayload.orderProductsOut.close();
         ThreadPayload.statsOut.close();
-        ThreadPayload.raportOut.close();
+        ThreadPayload.reportOut.close();
     }
 }

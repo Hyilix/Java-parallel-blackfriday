@@ -1,4 +1,3 @@
-// What is found in order_products
 public class OrderProductItem {
     private String id_command;
     private String id_product;

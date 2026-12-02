@@ -1,4 +1,3 @@
-// What is found in OrderItem
 public class OrderItem {
     public static enum Tier {
         EXPRESS,

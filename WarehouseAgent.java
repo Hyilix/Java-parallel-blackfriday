@@ -28,6 +28,8 @@ public class WarehouseAgent implements Runnable {
 
             // Put stuff on the ramp, and mark that task as done
             ThreadPayload.ramp.put(task);
+            // This thread will add the id in the shared shipped list
+            ThreadPayload.shipped.get(info.getId()).add(task.getIdWarehouse());
             task.productDone();
         }
     }

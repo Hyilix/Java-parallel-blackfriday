@@ -35,7 +35,6 @@ public class OrderAgent implements Runnable {
         }
 
         // Process all 3 waves
-        // This should take the tiers in the expected order
         for (OrderItem.Tier tier : OrderItem.Tier.values()) {
             processWave(tier);
 
@@ -64,6 +63,7 @@ public class OrderAgent implements Runnable {
 
         if (info.getId() == 0) {
             ThreadPayload.ramp.close();
+            Report.write();
             for (OrderItem.Tier t : OrderItem.Tier.values()) {
                 try {
                     ThreadPayload.statsOut.writeLine(Stats.toLine(t));

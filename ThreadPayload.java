@@ -9,7 +9,7 @@ public class ThreadPayload {
     static public OutputFile ordersOut;
     static public OutputFile orderProductsOut;
     static public OutputFile statsOut;
-    static public OutputFile raportOut;
+    static public OutputFile reportOut;
 
     static public Buffer buffer;
 
@@ -20,6 +20,7 @@ public class ThreadPayload {
 
     static public CyclicBarrier barrier;
     static public LoadingRamp ramp;
+    static public List<List<String>> shipped;
 
     private int thread_id;
 
