@@ -1,21 +1,32 @@
 import java.io.*;
 
 public class OutputFile {
-    private final BufferedWriter writer;
+    private BufferedWriter writer;
 
-    public OutputFile (String filename) throws IOException {
-        FileOutputStream fos = new FileOutputStream(filename);
+    public OutputFile (String filename) {
+        try {
+            FileOutputStream fos = new FileOutputStream(filename);
+            writer = new BufferedWriter(new OutputStreamWriter(fos));
+        } catch(IOException e) {
+            e.printStackTrace();
+        }
 
-        // fos.write()
-        writer = new BufferedWriter(new OutputStreamWriter(fos));
     }
 
-    public synchronized void writeLine(String line) throws IOException {
-        writer.write(line);
-        writer.write("\n");
+    public synchronized void writeLine(String line) {
+        try {
+            writer.write(line);
+            writer.write("\n");
+        } catch(IOException e) {
+            e.printStackTrace();
+        }
     }
 
-    public synchronized void close() throws IOException {
-        writer.close();
+    public synchronized void close() {
+        try {
+            writer.close();
+        } catch(IOException e) {
+            e.printStackTrace();
+        }
     }
 }

@@ -1,7 +1,6 @@
 import java.util.List;
 import java.util.concurrent.BrokenBarrierException;
 import java.util.stream.Collectors;
-import java.io.IOException;
 import java.util.ArrayList;
 
 // Level 1 thread
@@ -22,16 +21,12 @@ public class OrderAgent implements Runnable {
         // reading first and get to execution quicker, since all threads must skip some lines
         // by reading them, the last reading the whole file by the end. Not a big deal,
         // since I/O optimization is optional, but still...
-        try {
-            List<String> lines = InputFile.readRange(ThreadPayload.inputFolder, ThreadPayload.inputFile, info.getStart(), info.getEnd());
-            for (String line : lines) {
-                OrderItem item = new OrderItem(line);
-                if (item.isValid()) {
-                    items.add(item);
-                }
+        List<String> lines = InputFile.readRange(ThreadPayload.inputFolder, ThreadPayload.inputFile, info.getStart(), info.getEnd());
+        for (String line : lines) {
+            OrderItem item = new OrderItem(line);
+            if (item.isValid()) {
+                items.add(item);
             }
-        } catch (IOException e) {
-            e.printStackTrace();
         }
 
         // Process all 3 waves
@@ -65,11 +60,7 @@ public class OrderAgent implements Runnable {
             ThreadPayload.ramp.close();
             Report.write();
             for (OrderItem.Tier t : OrderItem.Tier.values()) {
-                try {
-                    ThreadPayload.statsOut.writeLine(Stats.toLine(t));
-                } catch(IOException e) {
-                    e.printStackTrace();
-                }
+                ThreadPayload.statsOut.writeLine(Stats.toLine(t));
             }
         }
     }
@@ -108,12 +99,8 @@ public class OrderAgent implements Runnable {
         for (int i = 0; i < waveHandlers.size(); i++) {
             waveHandlers.get(i).awaitAll();
             OrderItem item = waveOrders.get(i);
-            try {
-                ThreadPayload.ordersOut.writeLine(item.getIdCommand() + "," + item.getCount() + ",shipped");
-                Stats.addOrder(tier, item.getCount());
-            } catch(IOException e) {
-                e.printStackTrace();
-            }
+            ThreadPayload.ordersOut.writeLine(item.getIdCommand() + "," + item.getCount() + ",shipped");
+            Stats.addOrder(tier, item.getCount());
         }
     }
 }

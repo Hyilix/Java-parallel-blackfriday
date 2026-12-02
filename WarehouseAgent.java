@@ -1,7 +1,4 @@
 // Level 2 thread
-
-import java.io.IOException;
-
 public class WarehouseAgent implements Runnable {
     private ThreadPayload info;
 
@@ -20,11 +17,7 @@ public class WarehouseAgent implements Runnable {
             }
 
             // Print
-            try {
-                ThreadPayload.orderProductsOut.writeLine(task.getIdOrder() + "," + task.getIdWarehouse() + ",shipped");
-            } catch(IOException e) {
-                e.printStackTrace();
-            }
+            ThreadPayload.orderProductsOut.writeLine(task.getIdOrder() + "," + task.getIdWarehouse() + ",shipped");
 
             // Put stuff on the ramp, and mark that task as done
             ThreadPayload.ramp.put(task);

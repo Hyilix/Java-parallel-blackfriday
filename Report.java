@@ -1,6 +1,5 @@
 import java.util.concurrent.ForkJoinPool;
 import java.util.List;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Map;
 
@@ -22,11 +21,7 @@ public class Report {
         });
 
         for (int i = 0; i < Math.min(5, entries.size()); i++) {
-            try {
-                ThreadPayload.reportOut.writeLine(entries.get(i).getKey() + "," + entries.get(i).getValue());
-            } catch(IOException e) {
-                e.printStackTrace();
-            }
+            ThreadPayload.reportOut.writeLine(entries.get(i).getKey() + "," + entries.get(i).getValue());
         }
     }
 }
