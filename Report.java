@@ -1,4 +1,5 @@
 import java.util.concurrent.ForkJoinPool;
+import java.util.concurrent.TimeUnit;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Map;
@@ -6,7 +7,17 @@ import java.util.Map;
 public class Report {
     public static void write() {
         // Let fjp count into report
-        ForkJoinPool fjp = new ForkJoinPool(ThreadPayload.P);
+        ForkJoinPool fjp = new ForkJoinPool(
+            ThreadPayload.P,
+            ForkJoinPool.defaultForkJoinWorkerThreadFactory,
+            null,
+            false,
+            0,
+            ThreadPayload.P,
+            1,
+            pool -> true,
+            60, TimeUnit.SECONDS
+        );
         Map<String, Integer> report = fjp.invoke(new CountTask(ThreadPayload.shipped, ThreadPayload.shipped.size(), 0));
         fjp.shutdown();
         fjp.close();
